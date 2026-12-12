@@ -1,5 +1,8 @@
 import { useLayoutEffect, useRef } from 'react'
+import { TopLayer } from '../lib/TopLayer'
 import styles from './Toast.module.css'
+
+const TOP_LAYER = new TopLayer()
 
 export type ToastKind = 'error' | 'info'
 
@@ -12,8 +15,7 @@ export function Toast({ message, kind }: Props) {
   useLayoutEffect(() => {
     const area = ref.current
     if (area === null) return
-    if (area.matches(':popover-open')) area.hidePopover()
-    if (message !== null) area.showPopover()
+    TOP_LAYER.sync(area, message !== null)
   }, [message])
   // 名前を付けるのは、やりたいリストの並び替え（dnd-kit）の読み上げ用の role="status" と見分けるため
   return (

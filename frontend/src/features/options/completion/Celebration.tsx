@@ -1,8 +1,10 @@
 import { useEffect, useLayoutEffect, useRef } from 'react'
 import { m, useReducedMotion } from 'motion/react'
 import { ConfettiBurst } from '../../../lib/ConfettiBurst'
+import { TopLayer } from '../../../lib/TopLayer'
 import styles from './Celebration.module.css'
 
+const TOP_LAYER = new TopLayer()
 const SHOW_MS = 1500
 const PIECES = new ConfettiBurst().pieces(16)
 const PIECE_CLASSES = [styles.dot, styles.dotStrong, styles.dotWarm, styles.spark]
@@ -26,8 +28,7 @@ export function Celebration({ message, round, onDone }: Props) {
   useLayoutEffect(() => {
     const area = ref.current
     if (area === null) return
-    if (area.matches(':popover-open')) area.hidePopover()
-    if (message !== null) area.showPopover()
+    TOP_LAYER.sync(area, message !== null)
   }, [message, round])
   useEffect(() => {
     if (message === null) return undefined
@@ -35,7 +36,16 @@ export function Celebration({ message, round, onDone }: Props) {
     return () => clearTimeout(timer)
   }, [message, round, onDone])
   return (
-    <div ref={ref} popover="manual" className={styles.area} role="status" aria-live="polite" onClick={onDone} data-celebration>
+    <div
+      ref={ref}
+      popover="manual"
+      className={styles.area}
+      role="status"
+      aria-live="polite"
+      onClick={onDone}
+      data-celebration
+      data-open={message !== null ? '' : undefined}
+    >
       {message !== null && (
         <div key={round} className={styles.center}>
           {!reduced &&

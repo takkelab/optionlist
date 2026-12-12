@@ -11,9 +11,14 @@
   background: none;
   overflow: hidden;
   cursor: pointer;
+  /* popover が使えないブラウザでは最前面に入らないので、ヘッダー（z-index: 1）より上に出す */
+  z-index: 10;
+  /* 出していないときは隠す。popover が使えないブラウザでは popover 属性の既定の display: none が効かず、
+     透明な面が画面を覆って押せなくなるため。`:popover-open` は古いブラウザでは規則ごと無視されるので、data-open で見る */
+  display: none;
 }
 
-.area:popover-open {
+.area[data-open] {
   display: flex;
   align-items: center;
   justify-content: center;
