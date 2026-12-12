@@ -10,3 +10,4 @@ data.md §6 の訓練の結果。`npm run ops:restore-drill -- <staging|producti
 |------|----|------------------|------------------------|------|
 | 2026-11-11 | optionlist_staging | users 2・options 5・achievements 2 | 0 | 成功 |
 | 2026-11-12 | optionlist_staging | users 2・options 5・achievements 2 | 0 | 成功 |
+| 2026-12-12 | optionlist_production | users 1・options 13・achievements 3 | 0 | 成功 |
