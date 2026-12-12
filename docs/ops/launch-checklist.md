@@ -9,12 +9,12 @@
 - [x] 確認用の独自ドメインで、手で 1 件追加できる（Origin の確認が通る）— 2026-11-14。`Origin: https://staging.optionlist.app` で `POST /api/options` が 201、run.app の Origin では 403。試したアカウントは `DELETE /api/account`（204）で消した
 
 ## 1. 自分だけ（2 週間。R11b）
-- [ ] 本番の独自ドメインで、自分の日常で 2 週間使う（始めた日と終えた日を書く）
-- [ ] 削除のジョブ（`optionlist-production-cleanup`）が毎日 4 時に流れ、消した件数のログが出ている（data.md §5）
-- [ ] 週 1 の書き出し（`optionlist-production-backup`）が日曜 5 時に流れ、入れ物に書き出しのファイルがある（data.md §6）
-- [ ] 本番のアラートのメールが 1 回以上届くことを確かめた（metrics.md §8）
-- [ ] 本番で復旧の訓練（`npm run ops:restore-drill -- production`）が成功し、`docs/ops/restore-drills.md` に行がある。終わったあと `restore-drill-*` のインスタンスが残っていない（data.md §6）
-- [ ] `npm run metrics:usage -- --env production` が自分の利用を数える（metrics.md §6）
+- [x] 本番の独自ドメインで、自分の日常で 2 週間使う（始めた日と終えた日を書く）— 2026-11-14〜2026-11-28（その後も使い続けている）
+- [x] 削除のジョブ（`optionlist-production-cleanup`）が毎日 4 時に流れ、消した件数のログが出ている（data.md §5）— 2026-12-12。`gcloud run jobs executions list --job optionlist-production-cleanup` で 2026-11-12〜12-12 の 31 回がすべて成功。`kind=cleanup_result` のログに `counts`（どれも 0 件）が出ている
+- [x] 週 1 の書き出し（`optionlist-production-backup`）が日曜 5 時に流れ、入れ物に書き出しのファイルがある（data.md §6）— 2026-12-12。11-15・11-22・11-29・12-06 の日曜 5 時の実行がすべて成功し、`gs://optionlist-backups/optionlist_production/` に `.dump` が 5 つ（60KB ほど。11-12 の 1 つは R10b の手動の実行）
+- [x] 本番のアラートのメールが 1 回以上届くことを確かめた（metrics.md §8）— 2026-12-01 に予算の 50% のアラートのメールが届いた
+- [x] 本番で復旧の訓練（`npm run ops:restore-drill -- production`）が成功し、`docs/ops/restore-drills.md` に行がある。終わったあと `restore-drill-*` のインスタンスが残っていない（data.md §6）— 2026-12-12。終了コード 0、users 1・options 13・achievements 3 がすべて戻り、行があるのに写真がないは 0。`gcloud sql instances list --filter="name:restore-drill-*"` は 0 件
+- [x] `npm run metrics:usage -- --env production` が自分の利用を数える（metrics.md §6）— 2026-12-12。使った人 1 人、直近 4 週間の達成した人の割合 100%（1 / 1 人）、追加から初回達成までの中央値 2.6 日。frontend のエラーが 4 週間で 8 件（`:popover-open` が使えないブラウザでの例外 3 件など）出ていて、別の PR で直す
 
 ## 2. 知人数人（R11c）
 - [ ] 想定ユーザーに近い人に URL を渡した（人数と日付を書く）
